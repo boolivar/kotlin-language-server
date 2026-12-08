@@ -1,0 +1,16 @@
+name: Sync repository
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  codeberg:
+    if: github.ref == 'refs/heads/main'
+    uses: boolivar/repo-sync/.github/workflows/codeberg.yml@v1
+    secrets:
+      token: ${{ secrets.CODEBERG_TOKEN }}
